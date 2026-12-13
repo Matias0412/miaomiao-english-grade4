@@ -461,6 +461,17 @@ nav a[href="#game"]:not([aria-current]) .ico{color:#ce7523;fill:#ffebad}
 }
 
 .is-game .star-count{display:none}
+.g-actions{display:grid;width:90%;gap:14px}
+.g-actions .primary,.g-actions .secondary{width:100%;min-width:0;padding:0 9px}
+.g-actions .secondary{gap:8px;border-color:#a6decd;background:#edfdf8;box-shadow:0 3px #ace0ce;color:#126851}
+.g-actions .secondary:hover{background:#d9f8ee}
+.g-actions img{width:27px}
+@media(max-width:720px){
+  .g-actions{width:100%;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:10px}
+  .g-actions .primary{grid-column:auto}
+  .g-actions .primary,.g-actions .secondary{height:46px;font-size:16px;gap:5px}
+  .g-actions img{width:23px}
+}
 .g-stop .g-stars{z-index:2}
 .g-lines{align-self:stretch}
 .g-message{min-height:1.5em}
@@ -652,7 +663,10 @@ const adventure = (() => {
           ${image('explorer','','g-explorer')}
           <div class="g-mission"><span class="g-tag">第 ${n+1} 关　·　${counts[n]}${type===0?' 组':' 题'}</span>
           <h2>${titles[type]}</h2><p>${instructions[type]}</p></div>
-          <button class="primary" data-g="start">${resume?'继续闯关':s.best[n]?'再玩一次':'开始闯关'}</button>
+          <div class="g-actions">
+            <button class="primary" data-g="start">${resume?'继续闯关':s.best[n]?'再玩一次':'开始闯关'}</button>
+            <a class="secondary" href="#practice">${image('book')}英语练习</a>
+          </div>
           <div class="g-rule">${reached===9?'宝箱已打开！试试收集全部 27 颗星吧。':'全对得三星，完成本关就能解锁下一关。'}</div>
         </div>
       </div>
@@ -1238,7 +1252,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -1332,7 +1346,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
